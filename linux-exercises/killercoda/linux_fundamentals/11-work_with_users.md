@@ -1,4 +1,4 @@
-<h1>Урок 11. Работа с пользователями</h1>
+<img width="431" height="107" alt="image" src="https://github.com/user-attachments/assets/d9915dfa-80b8-4d05-8b17-b3b3a949f7b7" /><img width="321" height="34" alt="image" src="https://github.com/user-attachments/assets/3830f56c-f792-4931-8d20-19008bf6e515" /><h1>Урок 11. Работа с пользователями</h1>
 
 <br>
 <h2>1. Введение</h2>
@@ -151,6 +151,268 @@ GID
 <h2>3. Добавить пользователя</h2>
 <br>
 <pre>
+Мы уже знаем, как проверять пользователей. Пришло время создать одного или двух.
+
+Чтобы создать пользователя, мы можем воспользоваться одним из двух способов. 
+Первое - это useradd, а второе - это adduser. В чем разница?
+
+Давайте разберемся.
+
+<img width="223" height="96" alt="image" src="https://github.com/user-attachments/assets/c70b3b5a-b926-4374-9c67-f9d9ddb79d2f" />
+
+Ну, это мало что объясняет.
+
+Давайте попробуем другой способ. Мы будем использовать две новые команды. file и which.
+
+<img width="208" height="93" alt="image" src="https://github.com/user-attachments/assets/03508c83-b78e-49cb-98e1-bd99f9865edd" />
+
+Команда which покажет нам, где находится исполняемый файл. 
+Мы спросили, где находится исполняемый файл для useradd, и ответ был "в /usr/bin/useradd".
+
+file предоставляет нам информацию об объекте. 
+Мы можем использовать это простым способом - file <object>, но мы можем объединить эти две команды вместе.
+
+command $(another_command)
+
+Что будет делать bash? Сначала будет выполнена $(another_command). 
+Мы применяем это с помощью $() затем вывод этой команды будет выполнен в качестве параметра для command.
+
+Давайте посмотрим это на реальном примере:
+
+file $(which useradd)
+
+Как bash интерпретирует это? which useradd будет выполнено, и оно будет переведено (ну, в широком смысле) на which /usr/bin/useradd и выполнено.
+
+итак, давайте сделаем это!
+
+<img width="873" height="106" alt="image" src="https://github.com/user-attachments/assets/5d0565fb-52af-4cd2-9297-2f0643addd7f" />
+
+Итак, разница в выводе есть. 
+На самом деле useradd — это бинарный файл, скомпилированный с помощью системы. 
+adduser — это Perl-скрипт, который использует useradd в своей серверной части. 
+Другими словами, adduser использует useradd при создании пользователя.
+
+Итак, после долгого вступления мы можем приступить к созданию пользователей. 
+Мы используем оба способа, чтобы сравнить различия, а затем создадим пользователя с помощью adduser.
+
+<img width="548" height="381" alt="image" src="https://github.com/user-attachments/assets/5259ec4c-a05f-45dc-bbc7-e032c9651f53" />
+
+Первое отличие заключается в том, что adduser более многословен. Мы видим, что происходит.
+
+Во-вторых, очень существенное отличие заключается в том, что adduser является интерактивным. 
+Он запрашивает пароль пользователя и другую информацию. 
+Предоставьте тестовые данные для выполнения двоичного файла. Давайте сравним.
+
+<img width="432" height="71" alt="image" src="https://github.com/user-attachments/assets/02d50153-fce6-4adb-ae6a-bc5472090005" />
+<img width="725" height="76" alt="image" src="https://github.com/user-attachments/assets/ad0a1ad0-5f8d-4d01-9879-781682a89d79" />
+
+Что мы здесь видим?
+
+для testuser1 не задан пароль
+для testuser2 добавлено описание
+Для testuser1 задано sh , а для testuser2 — bash в качестве оболочки.
+
+Еще одна проверка:
+
+<img width="426" height="89" alt="image" src="https://github.com/user-attachments/assets/8f133459-4a95-472b-baa3-b99d76176276" />
+
+Что ж, для testuser1 определен домашний каталог, но он не создан.
+
+<b>Давайте станем администратором</b>
+
+Да, настоящий администратор будет использовать useradd :) 
+Я шучу, используйте то, что вам больше подходит, но в своей истории я не слишком часто использовал adduser. 
+useradd доступен в любой версии Linux и работает одинаково. 
+А у нас, администраторов, есть свои методы работы с ним.
+
+Давайте рассмотрим наиболее важные аргументы, которые следует учитывать при создании нового пользователя.
+
+-d - создать домашний каталог в указанном месте, если мы хотим его изменить
+
+-m - создать домашний каталог
+
+-p - пароль
+
+-s - указать оболочку
+
+-c - комментарии или описание учетной записи
+
+И, в общем-то, все.
+
+Если вы хотите увидеть больше опций:
+
+<img width="619" height="719" alt="image" src="https://github.com/user-attachments/assets/bc603c4b-c909-4028-ad8a-874f5b1ba2bb" />
+
+Хорошо, теперь мы знаем основы, давайте создадим нашего последнего пользователя.
+
+<img width="349" height="42" alt="image" src="https://github.com/user-attachments/assets/9903843b-d056-445b-a6e3-95255b119d1b" />
+
+Давайте теперь посмотрим на все три учетные записи.
+
+<img width="722" height="239" alt="image" src="https://github.com/user-attachments/assets/c25e94ea-634c-4011-8e0c-0c1498d8b72c" />
+
+</pre>
+
+<br>
+<h2>4. Изменение пользователя</h2>
+<br>
+<pre>
+  
+Есть некоторые функции, которые мы не затрагиваем в базовом курсе. 
+Они будут рассмотрены позже, в более продвинутом курсе. 
+Здесь мы рассмотрим две функции, которые позволяют изменять существующих пользователей.
+
+Конечно, многие детали можно изменить с помощью манипуляций с файлами, но... давайте не будем этого делать.
+
+<b>passwd</b>
+
+Самая распространенная задача многих администраторов — это... смена паролей. 
+К сожалению, такая проблема все еще существует, и нам нужно ее решить. 
+Чтобы изменить пароль, мы используем команду passwd <user>. 
+Если пользователь не указан, пароль будет изменен для текущего пользователя.
+
+У нас есть testuser3, созданный в предыдущей главе. Мы изменим этого пользователя.
+
+До изменений:
+<img width="721" height="76" alt="image" src="https://github.com/user-attachments/assets/f071d31c-1235-4de3-afa3-2c6400ca2f96" />
+
+После изменений:
+<img width="724" height="124" alt="image" src="https://github.com/user-attachments/assets/7d6d9f5d-8056-4857-aadf-c77dc734d09c" />
+
+Как видите, запись изменилась.
+
+<b>usermod</b>
+
+Итак, мы знаем, как изменить пароль, теперь нужно изменить пользователя.
+
+С помощью: 
+
+<img width="321" height="34" alt="image" src="https://github.com/user-attachments/assets/93962612-8259-430b-8522-6174d9ebba3a" />
+
+мы изменили основную группу для testuser3. Сейчас это testuser2.
+
+<img width="348" height="88" alt="image" src="https://github.com/user-attachments/assets/0b214bc2-0a9b-462d-809f-df6cb67720e4" />
+
+Изменение видно.
+
+Мы можем использовать GID, а не только имя:
+
+<img width="348" height="106" alt="image" src="https://github.com/user-attachments/assets/439d0e21-00a6-42c5-8cfd-6c7dd5af1ad4" />
+
+Вы заметили, как GID изменился с testuser3 на testuser2 и затем на testuser1?
+
+Давайте вернемся к исходным настройкам 
+
+<img width="298" height="39" alt="image" src="https://github.com/user-attachments/assets/55b8c233-763a-4994-b887-7170d716c00a" />
+
+Хорошо, теперь пришло время изменить или добавить дополнительную группу.
+
+<img width="289" height="60" alt="image" src="https://github.com/user-attachments/assets/f1400c38-715e-41be-89ee-7d12ede826cb" />
+
+Мы только что убедились, что testuser3 прикреплена только к группе testuser3 .
+
+<img width="333" height="86" alt="image" src="https://github.com/user-attachments/assets/b172398e-25e2-426d-ac09-14fe5e44d250" />
+
+Да, мы добавили дополнительную группу 1001. Хорошо, давайте добавим еще одну.
+
+<img width="331" height="88" alt="image" src="https://github.com/user-attachments/assets/3e7ca8a9-6c33-4ee9-909a-d1116b4d416e" />
+
+Хм... У нас должно быть две дополнительные группы, а не одна!
+
+Это произошло из-за того, что мы неправильно выполнили операцию. 
+Хорошая привычка — добавлять "a" аргумент к usermod -G. "a" означает здесь append.
+
+Хорошо, давайте исправим это.
+
+<img width="296" height="109" alt="image" src="https://github.com/user-attachments/assets/08ae6f25-20c8-42e2-8c61-fc74a4c086c3" />
+
+Теперь все работает как надо.
+
+С помощью usermod -d мы можем создать домашний каталог
+
+<img width="369" height="33" alt="image" src="https://github.com/user-attachments/assets/b5b574d0-36f4-4e6e-bc1b-a6545becfe91" />
+
+Давайте посмотрим:
+
+<img width="353" height="60" alt="image" src="https://github.com/user-attachments/assets/cc9bc2a7-d3ed-4f79-a538-4cae271525ee" />
+
+ок, здесь все в порядке.
+
+<img width="433" height="107" alt="image" src="https://github.com/user-attachments/assets/84177d6c-c38c-4412-ba9f-9b747f9dca42" />
+ 
+Хм... Директории нет...
+
+Хорошо, давайте вернемся
+
+<img width="371" height="39" alt="image" src="https://github.com/user-attachments/assets/aa15a8c5-43e4-49bf-82a6-b44a48f477f7" />
+
+Чтобы правильно переместить домашнюю директорию (а не просто создать ее, если она не существует, помните adduser без параметров?) нам нужно добавить еще один аргумент.
+
+<img width="370" height="35" alt="image" src="https://github.com/user-attachments/assets/be6f1319-7069-4659-bf66-965e650d9624" />
+
+Давайте проверим:
+
+<img width="324" height="55" alt="image" src="https://github.com/user-attachments/assets/ff2bdb98-116a-454b-9fa9-b1385d73534b" />
+
+окей, здесь все выглядит хорошо.
+
+<img width="431" height="107" alt="image" src="https://github.com/user-attachments/assets/0ff73926-8e30-45c5-91cb-bdc7ede408bd" />
+
+окей, у нас есть директория!
+
+<b>Оболочка</b>
+
+Давайте изменим оболочку.
+
+<img width="315" height="69" alt="image" src="https://github.com/user-attachments/assets/2f2d318b-f1aa-4867-b11b-e12d2a1735ed" />
+
+
+<b>Удалить пользователя</b>
+
+Позже мы узнаем о других возможностях, таких как блокировка учетной записи и т. д. 
+Теперь пришло время удалить нашего пользователя. Для этого выполните
+
+<img width="471" height="50" alt="image" src="https://github.com/user-attachments/assets/6d8349b5-984e-48a8-af6b-b0ce31a25e07" />
+
+Хорошо... Сюрприз... Мы не можем удалить группу пользователя, потому что на данном этапе это невозможно. 
+Сначала нам нужно удалить других пользователей, прикрепленных к группе. 
+Давайте оставим все как есть, вы знаете, что делать :)
+
+Однако сам пользователь был удален.
+
+<img width="434" height="157" alt="image" src="https://github.com/user-attachments/assets/3fcada54-ea47-493b-a09f-c2e36aa4bfc0" />
+
+Чтобы удалить дополнительные группы, мы можем запустить
+
+<img width="273" height="41" alt="image" src="https://github.com/user-attachments/assets/48929027-8a11-413f-849d-86a7472bcb33" />
+
+Другими словами, мы установили empty в качестве дополнительной группы.
+
+<img width="276" height="110" alt="image" src="https://github.com/user-attachments/assets/22f52226-f798-4089-8d91-7027ad8169b1" />
+
+Хорошо, давайте продолжим.
+
+<img width="313" height="122" alt="image" src="https://github.com/user-attachments/assets/eef2c4c1-2d6a-45e2-9d7e-1172c6468751" />
+
+Пользователь и группа удалены.
+
+<img width="428" height="108" alt="image" src="https://github.com/user-attachments/assets/015854d3-75c8-4acc-8624-a609e3dc82f2" />
+
+Хм... домашний каталог не был удален...
+
+Чтобы удалить файлы, рекомендуется (если мы знаем, что делаем :) ) добавить два аргумента:
+
+r - удалить файлы
+f - принудительное удаление (если файлы не принадлежат пользователю)
+Итак, 
+
+<img width="440" height="59" alt="image" src="https://github.com/user-attachments/assets/66220cf0-386d-42db-841f-f1d0646068bc" />
+
+Не волнуйтесь, все файлы пользователя — это все файлы пользователя. Почтовый ящик тоже.
+
+<img width="396" height="89" alt="image" src="https://github.com/user-attachments/assets/d6a2528d-441e-4fea-84b2-f60c4ae99e60" />
+
+Это работает.
 
 </pre>
 
