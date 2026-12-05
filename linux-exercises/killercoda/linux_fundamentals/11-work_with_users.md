@@ -1,4 +1,4 @@
-<img width="431" height="107" alt="image" src="https://github.com/user-attachments/assets/d9915dfa-80b8-4d05-8b17-b3b3a949f7b7" /><img width="321" height="34" alt="image" src="https://github.com/user-attachments/assets/3830f56c-f792-4931-8d20-19008bf6e515" /><h1>Урок 11. Работа с пользователями</h1>
+<h1>Урок 11. Работа с пользователями</h1>
 
 <br>
 <h2>1. Введение</h2>
@@ -116,7 +116,7 @@ shell - проще говоря, оболочка — это программа,
 
 Если для пользователя задан пароль, он хешируется и не может быть восстановлен из файла 
 (ну, скажем так, «не может быть восстановлен»... если просто смотреть на него. Существуют инструменты, которые позволяют взламывать пароли).
-* - Пароль не задан (и это очень хорошо, так как мы хотим использовать беспарольный подход с ключами доступа, без паролей).
+"*" - Пароль не задан (и это очень хорошо, так как мы хотим использовать беспарольный подход с ключами доступа, без паролей).
 ! - Пароль никогда не задавался.
 
 <b>group</b>
@@ -416,3 +416,106 @@ f - принудительное удаление (если файлы не пр
 
 </pre>
 
+<br>
+<h2>4. Проверьте свои знания!</h2>
+<br>
+
+<details>
+<summary>Вопрос 1 - Файл, в котором хранится информация о пользователях: <br>
+1) etc/passwd <br>
+2) /etc/passwd <br>
+3) /etc/group <br>
+4) /bin/passwd <br>
+</summary><br><b>
+Ответ: /etc/passwd
+</b></details>
+<br>
+
+<details>
+<summary>Вопрос 2 - Я хочу узнать, что такое UID и GID пользователя mysterioususer <br>
+1) id <br>
+2) whoami mysterioususer <br>
+3) id mysterioususer <br>
+4) showuser mysterioususer <br>
+</summary><br><b>
+Ответ: id mysterioususer
+</b></details>
+<br>
+
+<br>
+<details>
+<summary>Вопрос 3:  GID - это: <br>
+1) Идентификатор группы <br>
+2) Идентификатор групп <br>
+3) Общий идентификатор <br>
+</summary><br><b>
+Ответ: Идентификатор группы
+</b></details>
+
+<br>
+
+<details>
+<summary>Вопрос 4 - Я хочу узнать, что такое UID и GID пользователя mysterioususer <br>
+1) id <br>
+2) whoami mysterioususer <br>
+3) id mysterioususer <br>
+4) showuser mysterioususer <br>
+</summary><br><b>
+Ответ: id mysterioususer
+</b></details>
+
+<br>
+
+<details>
+<summary>Вопрос 5 - adduser является: <br>
+1) Bash-скрипт <br>
+2) Бинарный файл <br>
+3) Perl-скрипт <br>
+4) Бинарный файл, используемый внутри useradd <br>
+</summary><br><b>
+Ответ: Perl-скрипт
+</b></details>
+
+<br>
+
+<details>
+<summary>Вопрос 6 - С помощью useradd я хочу предоставить оболочку. Укажите аргумент: <br>
+</summary><br><b>
+Ответ: -s
+</b></details>
+
+<br>
+
+<details>
+<summary>Вопрос 7 - Команда для смены пароля: <br>
+</summary><br><b>
+Ответ: passwd
+</b></details>
+
+<br>
+
+<details>
+<summary>Вопрос 8 - Правильные аргументы для usermod при добавлении еще одной дополнительной группы: <br>
+</summary><br><b>
+Ответ: -aG
+</b></details>
+
+<br>
+
+<details>
+<summary>Вопрос 9 - Я хочу удалить пользователя со всеми его файлами <br>
+1) deluser -rf user <br>
+2) rmuser -rf user <br>
+3) userdel -ar user <br>
+4) userdel -rf user <br>
+</summary><br><b>
+Ответ: userdel -rf user
+</b></details>
+
+<br>
+
+<details>
+<summary>Вопрос 10 - Обычные пользователи создаются с UID выше, чем: <br>
+</summary><br><b>
+Ответ: 1000
+</b></details>
